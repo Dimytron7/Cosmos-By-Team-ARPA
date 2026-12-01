@@ -4,10 +4,10 @@
     <meta name="color-scheme" content="light dark">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>COSMOS - Mi progreso</title>
+    <title>COSMOS - Mi cuenta</title>
     <link rel="stylesheet" href="CSS/styles.css">
     <script src="JS/Tema.js"></script>
-    <meta name="description" content="Tu progreso en COSMOS: simulaciones exploradas y logros.">
+    <meta name="description" content="Tu cuenta en COSMOS: progreso, logros y favoritos.">
     <meta name="robots" content="noindex">
     <link rel="icon" type="image/svg+xml" href="img/favicon.svg">
     <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
@@ -61,32 +61,58 @@
 </svg>
 
         <section class="pg-estado" id="pgEstado">
-            <h1>Tu progreso</h1>
+            <h1>Tu cuenta</h1>
             <p id="pgEstadoTexto">Entra a tu cuenta para ver y guardar tu progreso y tus logros.</p>
-            <a href="Login.html?volver=Progreso.html" id="pgEntrar">Entrar</a>
+            <a href="Login.html?volver=Cuenta.html" id="pgEntrar">Entrar</a>
         </section>
 
-        <div class="pg" id="pgContenido" hidden>
-    <section class="pg-resumen" id="pgResumen">
-        <div class="pg-anillo">
-            <svg viewBox="0 0 120 120"><circle class="fondo" cx="60" cy="60" r="52"/><circle class="valor" id="anillo" cx="60" cy="60" r="52" stroke-dasharray="326.7" stroke-dashoffset="326.7"/></svg>
-            <b id="porcentaje">0%</b>
-        </div>
-        <div class="pg-datos">
-            <span class="rango" id="rango"></span>
-            <h1>Tu progreso en COSMOS</h1>
-            <p id="resumen"></p>
-            <div class="pg-sig"><small id="siguiente"></small><div class="pg-barrita"><i id="barraSig"></i></div></div>
-        </div>
-    </section>
+        <div class="pg ct" id="pgContenido" hidden>
+            <section class="ct-cab">
+                <span class="ct-foto" id="ctFoto"></span>
+                <div class="ct-id"><h1 id="ctNombre"></h1><p id="ctCorreo"></p></div>
+                <button type="button" class="ct-btn" id="ctSalir">Cerrar sesión</button>
+            </section>
 
-    <h2>Por salas</h2>
-    <section class="pg-salas" id="salas"></section>
+            <nav class="ct-tabs" role="tablist">
+                <button type="button" data-t="progreso">Progreso</button>
+                <button type="button" data-t="logros">Logros</button>
+                <button type="button" data-t="favoritos">Favoritos</button>
+                <button type="button" data-t="ajustes">Ajustes</button>
+            </nav>
 
-    <h2 id="tituloLogros">Logros</h2>
-    <section class="pg-logros" id="logros"></section>
-    <p class="pg-detalle" id="detalle">Toca un logro para ver cómo conseguirlo.</p>
-</div>
+            <div class="ct-panel" id="t-progreso">
+                <section class="pg-resumen" id="pgResumen">
+                    <div class="pg-anillo"><svg viewBox="0 0 120 120"><circle class="fondo" cx="60" cy="60" r="52"/><circle class="valor" id="anillo" cx="60" cy="60" r="52" stroke-dasharray="326.7" stroke-dashoffset="326.7"/></svg><b id="porcentaje">0%</b></div>
+                    <div class="pg-datos"><span class="rango" id="rango"></span><h1>Tu progreso en COSMOS</h1><p id="resumen"></p><div class="pg-sig"><small id="siguiente"></small><div class="pg-barrita"><i id="barraSig"></i></div></div></div>
+                </section>
+                <h2>Por salas</h2>
+                <section class="pg-salas" id="salas"></section>
+            </div>
+
+            <div class="ct-panel" id="t-logros" hidden>
+                <h2 id="tituloLogros">Logros</h2>
+                <section class="pg-logros" id="logros"></section>
+                <p class="pg-detalle" id="detalle">Toca un logro para ver cómo conseguirlo.</p>
+            </div>
+
+            <div class="ct-panel" id="t-favoritos" hidden>
+                <h2>Mis favoritos</h2>
+                <section class="ct-fav" id="ctFav"></section>
+                <p class="ct-vacio" id="ctVacio" hidden>Aún no tienes favoritos. Toca el corazón en una simulación para guardarla aquí.</p>
+            </div>
+
+            <div class="ct-panel" id="t-ajustes" hidden>
+                <h2>Administrar cuenta</h2>
+                <section class="ct-aj">
+                    <label for="ctNombreIn">Nombre visible</label>
+                    <div class="ct-fila"><input id="ctNombreIn" type="text" maxlength="40" autocomplete="nickname"><button type="button" class="ct-btn" id="ctGuardar">Guardar</button></div>
+                    <hr>
+                    <p><b>Reiniciar mi progreso</b><small>Borra tus simulaciones exploradas, tus días y los logros que dependen de ellos. Tus me gusta se conservan.</small></p>
+                    <button type="button" class="ct-btn ct-peligro" id="ctReiniciar">Reiniciar progreso</button>
+                    <p class="ct-msg" id="ctMsg" role="status"></p>
+                </section>
+            </div>
+        </div>
     </main>
 
     <footer class="footer-olas">
@@ -145,7 +171,7 @@
 
     <script src="JS/Registro.js"></script>
     <script src="JS/Cosmos.js"></script>
-    <script type="module" src="JS/Auth.js?v=55"></script>
-    <script type="module" src="JS/Progreso.js?v=55"></script>
+    <script type="module" src="JS/Auth.js?v=59"></script>
+    <script type="module" src="JS/Progreso.js?v=59"></script>
 </body>
 </html>

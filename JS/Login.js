@@ -1,9 +1,9 @@
 // Hecho por Dimytron7 con ayuda de Claude y Gemini. Derechos reservados Team ARPA y asociados.
-import { auth } from './Auth.js';
+import { auth } from './Auth.js?v=59';
 import {
     onAuthStateChanged, signInWithPopup, GoogleAuthProvider,
     signInWithEmailAndPassword, createUserWithEmailAndPassword,
-    sendPasswordResetEmail, updateProfile, signOut
+    sendPasswordResetEmail, updateProfile
 } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js';
 
 const ERRORES = {
@@ -81,22 +81,7 @@ $('lgOlvide').addEventListener('click', (e) =>
         mensaje('Te enviamos un correo para cambiar la contraseña.', 'ok');
     }));
 
-$('lgSalir').addEventListener('click', (e) => ejecutar(e.currentTarget, async () => { await signOut(auth); entrando = false; }));
-$('lgIr').href = destino;
-
-onAuthStateChanged(auth, (u) => {
-    if (u && entrando) { location.replace(destino); return; }
-    $('lgForm').hidden = !!u;
-    $('lgPerfil').hidden = !u;
-    $('lgTitulo').textContent = u ? 'Tu cuenta' : (modo === 'crear' ? 'Crea tu cuenta' : 'Entra a COSMOS');
-    $('lgSub').textContent = u ? 'Sesión iniciada.' : 'Guarda tu progreso y tus favoritos.';
-    if (u) {
-        const nombre = u.displayName || (u.email || '').split('@')[0];
-        $('lgNombrePerfil').textContent = nombre;
-        $('lgMail').textContent = u.email || '';
-        const foto = $('lgFoto');
-        if (u.photoURL) { foto.src = u.photoURL; foto.hidden = false; } else { foto.hidden = true; }
-    }
-});
+// Quien ya tiene sesión no necesita esta página: va directo a su destino
+onAuthStateChanged(auth, (u) => { if (u) location.replace(destino); });
 
 ponerModo('entrar');

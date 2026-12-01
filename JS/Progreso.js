@@ -1,6 +1,6 @@
 // Hecho por Dimytron7 con ayuda de Claude y Gemini. Derechos reservados Team ARPA y asociados.
-import { auth, app } from './Auth.js?v=55';
-import { onAuthStateChanged } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js';
+import { auth, app } from './Auth.js?v=59';
+import { onAuthStateChanged, signOut, updateProfile } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js';
 
 const FS = 'https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js';
 const LS = 'cosmos_progreso';
@@ -54,7 +54,7 @@ async function sincronizar(u) {
     return m;
 }
 
-// ----- Página Progreso.html -----
+// ----- Página Cuenta.html -----
 const ICONOS = { 'Física': 'g-fisica', 'Química': 'g-quimica', 'Biología': 'g-biologia', 'Tierra y Espacio': 'g-tierra', 'Matemáticas y Estadística': 'g-mate' };
 
 let simsPromesa;
@@ -69,7 +69,7 @@ async function leerSims() {
     const lista = await Promise.all(archivos.map((f) => fetch(raiz + f).then((r) => r.text()).then((t) => {
         const d = new DOMParser().parseFromString(t, 'text/html');
         const g = (n) => { const e = d.querySelector('meta[name="' + n + '"]'); return e ? e.content : ''; };
-        return { id: g('experiment-id'), area: g('experiment-area') };
+        return { id: g('experiment-id'), area: g('experiment-area'), t: g('experiment-title'), f: raiz + f };
     }).catch(() => null)));
     return lista.filter((s) => s && s.id);
 }
@@ -139,8 +139,58 @@ async function pintarPagina(u, m) {
         document.querySelectorAll('.pg-logro').forEach((x) => x.classList.toggle('sel', x === el));
         document.getElementById('detalle').textContent = l.t + ': ' + l.d + (l.v >= l.m ? '. ¡Conseguido!' : '. Llevas ' + l.v + ' de ' + l.m + '.');
     }));
+    pintarCuenta(u, m, sims);
     estado.hidden = true;
     cont.hidden = false;
+}
+
+const $ = (id) => document.getElementById(id);
+
+function pintarCuenta(u, m, sims) {
+    if (!$('ctNombre')) return;
+    if (u && u.uid) {
+        const nombre = u.displayName || (u.email || '').split('@')[0] || 'Mi cuenta';
+        $('ctNombre').textContent = nombre;
+        $('ctCorreo').textContent = u.email || '';
+        $('ctFoto').innerHTML = u.photoURL ? '<img src="' + u.photoURL + '" alt="" referrerpolicy="no-referrer">' : nombre.charAt(0).toUpperCase();
+        if (!$('ctNombreIn').value) $('ctNombreIn').value = nombre;
+    }
+    const fav = sims.filter((s) => m.likes.indexOf(s.id) > -1);
+    $('ctFav').innerHTML = fav.map((s) => '<a class="ct-fav-i" href="' + s.f + '"><span class="ic"><svg class="pg-i"><use href="#' + (ICONOS[s.area] || 'g-explorador') + '"/></svg></span><div><b>' + s.t + '</b><small>' + s.area + '</small></div><span class="ct-cor"><svg class="pg-i"><use href="#g-corazon"/></svg></span></a>').join('');
+    $('ctVacio').hidden = fav.length > 0;
+}
+
+// Pestañas, nombre, reinicio y cierre de sesión (solo en Cuenta.html)
+if (document.querySelector('.ct-tabs')) {
+    const TABS = ['progreso', 'logros', 'favoritos', 'ajustes'];
+    const ponerTab = () => {
+        const t = TABS.indexOf(location.hash.slice(1)) > -1 ? location.hash.slice(1) : 'progreso';
+        document.querySelectorAll('.ct-tabs button').forEach((b) => b.classList.toggle('on', b.dataset.t === t));
+        document.querySelectorAll('.ct-panel').forEach((x) => { x.hidden = x.id !== 't-' + t; });
+    };
+    const msg = (t) => { $('ctMsg').textContent = t; };
+    document.querySelectorAll('.ct-tabs button').forEach((b) => { b.onclick = () => { location.hash = b.dataset.t; }; });
+    window.addEventListener('hashchange', ponerTab);
+    ponerTab();
+    $('ctSalir').onclick = async () => { await signOut(auth); location.href = 'Cosmos.html'; };
+    $('ctGuardar').onclick = async () => {
+        const n = $('ctNombreIn').value.trim();
+        if (!n || !auth.currentUser) return msg('Escribe un nombre.');
+        try { await updateProfile(auth.currentUser, { displayName: n }); $('ctNombre').textContent = n; msg('Nombre guardado.'); } catch (e) { msg('No se pudo guardar el nombre.'); }
+    };
+    $('ctReiniciar').onclick = async () => {
+        const u = auth.currentUser;
+        if (!u || !confirm('¿Borrar tu progreso? No se puede deshacer.')) return;
+        const likes = leer(LS_LIKES, []);
+        escribir(LS, { vistas: {}, dias: [] });
+        try { localStorage.removeItem('cosmos_logros_vistos'); } catch (e) {}
+        try {
+            const fs = await import(FS);
+            await fs.setDoc(fs.doc(fs.getFirestore(app), 'usuarios', u.uid), { vistas: {}, dias: [], likes, actualizado: Date.now() });
+        } catch (e) { return msg('No se pudo reiniciar en tu cuenta. Inténtalo de nuevo.'); }
+        pintarPagina(u, datosLocales());
+        msg('Progreso reiniciado.');
+    };
 }
 
 // ----- Franja de progreso en el inicio -----
@@ -173,7 +223,7 @@ async function pintarFranja(u, m) {
     }
     f.innerHTML = html + X;
     f.hidden = false;
-    f.onclick = () => { location.href = u ? 'Progreso.html' : 'Login.html?volver=Cosmos.html'; };
+    f.onclick = () => { location.href = u ? 'Cuenta.html' : 'Login.html?volver=Cosmos.html'; };
     f.querySelector('.pp-x').onclick = (e) => {
         e.stopPropagation();
         f.hidden = true;
@@ -188,7 +238,7 @@ function mostrarAviso(l) {
     a.className = 'av';
     a.setAttribute('role', 'status');
     a.innerHTML = '<span class="pp-ico"><svg viewBox="0 0 24 24"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg></span>' +
-        '<div><small>Logro desbloqueado</small><b>' + l.t + '</b><a href="' + raiz + 'Progreso.html">Ver mis logros</a></div>';
+        '<div><small>Logro desbloqueado</small><b>' + l.t + '</b><a href="' + raiz + 'Cuenta.html#logros">Ver mis logros</a></div>';
     document.body.appendChild(a);
     requestAnimationFrame(() => requestAnimationFrame(() => a.classList.add('ver')));
     setTimeout(() => { a.classList.remove('ver'); setTimeout(() => a.remove(), 400); }, 5500);
