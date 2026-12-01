@@ -60,7 +60,13 @@ const ICONOS = { 'Física': 'g-fisica', 'Química': 'g-quimica', 'Biología': 'g
 let simsPromesa;
 function cargarSims() { return simsPromesa || (simsPromesa = leerSims()); }
 async function leerSims() {
-    const lista = await Promise.all(registryFiles.map((f) => fetch(f).then((r) => r.text()).then((t) => {
+    // En las simulaciones no se carga Registro.js: se lee su lista y las rutas parten de la raíz del sitio
+    const raiz = location.pathname.indexOf('/experimentos/') > -1 ? '../' : '';
+    let archivos = typeof registryFiles !== 'undefined' ? registryFiles : null;
+    if (!archivos) {
+        try { archivos = (await (await fetch(raiz + 'JS/Registro.js')).text()).match(/"[^"]+\.html"/g).map((x) => x.slice(1, -1)); } catch (e) { archivos = []; }
+    }
+    const lista = await Promise.all(archivos.map((f) => fetch(raiz + f).then((r) => r.text()).then((t) => {
         const d = new DOMParser().parseFromString(t, 'text/html');
         const g = (n) => { const e = d.querySelector('meta[name="' + n + '"]'); return e ? e.content : ''; };
         return { id: g('experiment-id'), area: g('experiment-area') };
