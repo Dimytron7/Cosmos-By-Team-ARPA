@@ -175,6 +175,32 @@ async function pintarFranja(u, m) {
     };
 }
 
+// ----- Aviso de logro desbloqueado -----
+function mostrarAviso(l) {
+    const raiz = location.pathname.indexOf('/experimentos/') > -1 ? '../' : '';
+    const a = document.createElement('div');
+    a.className = 'av';
+    a.setAttribute('role', 'status');
+    a.innerHTML = '<span class="pp-ico"><svg viewBox="0 0 24 24"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg></span>' +
+        '<div><small>Logro desbloqueado</small><b>' + l.t + '</b><a href="' + raiz + 'Progreso.html">Ver mis logros</a></div>';
+    document.body.appendChild(a);
+    requestAnimationFrame(() => requestAnimationFrame(() => a.classList.add('ver')));
+    setTimeout(() => { a.classList.remove('ver'); setTimeout(() => a.remove(), 400); }, 5500);
+}
+
+// Compara con los logros ya vistos; la primera vez solo los registra, sin avisar
+async function avisarLogros(m) {
+    const sims = await cargarSims();
+    const areas = Array.from(new Set(sims.map((s) => s.area))).filter(Boolean);
+    const L = logros(sims, areas, m);
+    const hechos = L.filter((l) => l.v >= l.m).map((l) => l.t);
+    const vistos = leer('cosmos_logros_vistos', null);
+    escribir('cosmos_logros_vistos', hechos);
+    if (!vistos || !document.querySelector('meta[name="experiment-id"]')) return;
+    const nuevo = L.filter((l) => l.v >= l.m && vistos.indexOf(l.t) < 0)[0];
+    if (nuevo) mostrarAviso(nuevo);
+}
+
 registrarLocal();
 // Si hay una sesión recordada se pinta ya con los datos de este navegador; luego se completa con la cuenta
 let recordada = false;
@@ -187,4 +213,5 @@ onAuthStateChanged(auth, async (u) => {
     pintarFranja(u, datosLocales());
     const m = await sincronizar(u);
     if (m) { pintarPagina(u, m); pintarFranja(u, m); }
+    avisarLogros(m || datosLocales());
 });

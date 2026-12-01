@@ -1031,3 +1031,10 @@ html[data-modo="oscuro"] .pp-anillo .valor { filter: drop-shadow(0 0 3px var(--a
 @media (max-width: 820px) { .pp { border-radius: 20px; padding: 6px 8px 6px 10px; gap: 8px; } .pp-chips, .pp-titulo, .pp-sep, .pp-meta { display: none; } .pp-anillo-box { gap: 6px; } .pp-anillo, .pp-anillo svg { width: 34px; height: 34px; } .pp-pct { font-size: 12px; } .pp-inf { font-size: 11.5px; } .pp-ico { width: 32px; height: 32px; } .pp-cta { padding: 6px 14px; font-size: 12px; } .pp-x { width: 24px; height: 24px; } .pp-sin-t { display: none; } }
 .pp-sin-ti { font-size: 15px; font-weight: 700; }
 @media (max-width: 820px) { .pp-sin-ti { font-size: 13px; line-height: 1.25; } }
+
+/* Aviso de logro desbloqueado */
+.av { position: fixed; right: 16px; bottom: 16px; z-index: 60; display: flex; align-items: center; gap: 12px; max-width: min(320px, calc(100vw - 32px)); padding: 10px 16px 10px 10px; border-radius: 18px; background: var(--card-light); color: var(--text-dark); border: 1px solid color-mix(in srgb, var(--accent-brown) 40%, transparent); box-shadow: 0 8px 26px rgba(0, 0, 0, .22); transform: translateY(24px); opacity: 0; pointer-events: none; transition: transform .35s, opacity .35s; }
+.av.ver { transform: none; opacity: 1; pointer-events: auto; }
+.av small { display: block; font-size: 11px; opacity: .7; }
+.av b { display: block; font-size: 14px; }
+.av a { font-size: 12px; font-weight: 600; color: var(--accent-brown); }
