@@ -100,6 +100,23 @@
             .then(function (n) { clearTimeout(t); return n; }, function (e) { clearTimeout(t); throw e; });
     }
 
+    // Ajustes del administrador (Firestore, solo lectura pública): se resta al número real de Abacus
+    var CFG = null;
+    function config() {
+        if (!CFG) {
+            CFG = fetch('https://firestore.googleapis.com/v1/projects/cosmos-team-arpa/databases/(default)/documents/config/contadores?key=AIzaSyDPMVy_MFKhDCvHPDuimyfMMrp9nTNSiW4')
+                .then(function (r) { return r.ok ? r.json() : null; })
+                .then(function (d) {
+                    var f = (d && d.fields) || {}, num = function (v) { return v ? (parseInt(v.integerValue !== undefined ? v.integerValue : v.doubleValue, 10) || 0) : 0; };
+                    var mapa = {}, m = f.likes && f.likes.mapValue && f.likes.mapValue.fields || {};
+                    Object.keys(m).forEach(function (k) { mapa[k] = num(m[k]); });
+                    return { visitas: num(f.visitas), likes: mapa };
+                })
+                .catch(function () { return { visitas: 0, likes: {} }; });
+        }
+        return CFG;
+    }
+
     function pintarGlobal(estado, valor) {
         var num = document.getElementById('globalViewsTotal');
         var est = document.getElementById('globalViewsEstado');
@@ -121,6 +138,7 @@
         var sumar = esPaginaPrincipal() && (GLOBAL.contarCadaPagina || !yaContada);
 
         pedir(sumar ? 'up' : 'get')
+            .then(function (n) { return config().then(function (o) { return Math.max(0, n - o.visitas); }); })
             .then(function (n) {
                 if (sumar) { try { sessionStorage.setItem('cosmos_global_contado', '1'); } catch (e) {} }
                 try { localStorage.setItem('cosmos_global_cache', String(n)); } catch (e) {}
@@ -158,9 +176,11 @@
         if (!vistos[id]) {
             vistos[id] = Promise.all([apiLike('get', 'like-' + id), apiLike('get', 'unlike-' + id)]).then(function (r) {
                 if (!r[0] || !r[1]) return null;
-                var n = Math.max(0, r[0].value - r[1].value), c = leer(LS_CACHE, {});
-                c[id] = n; guardar(LS_CACHE, c);
-                return n;
+                return config().then(function (o) {
+                    var n = Math.max(0, r[0].value - r[1].value - (o.likes[id] || 0)), c = leer(LS_CACHE, {});
+                    c[id] = n; guardar(LS_CACHE, c);
+                    return n;
+                });
             });
         }
         return vistos[id];
