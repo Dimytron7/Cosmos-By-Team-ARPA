@@ -1095,3 +1095,12 @@ button.salas-selector { font: inherit; cursor: pointer; }
 .pv h2 { font-size: 18px; margin-bottom: 8px; }
 .pv p + p { margin-top: 8px; }
 .pv a { color: var(--accent-brown); font-weight: 600; }
+
+/* Más para explorar (simulaciones relacionadas) */
+.rel { max-width: 1000px; margin: 18px auto 0; }
+.rel h2 { font-size: 18px; margin: 0 0 10px 4px; }
+.rel-lista { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 10px; }
+.rel-i { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; padding: 12px 14px; border-radius: 16px; background: var(--card-light); border: 1px solid var(--border-light); color: var(--text-dark); text-decoration: none; transition: transform .2s, border-color .2s; }
+.rel-i:hover, .rel-i:focus-visible { transform: translateY(-2px); border-color: var(--accent-brown); }
+.rel-i b { font-size: 14px; line-height: 1.25; }
+.rel-i .badge-cat { margin: 0; font-size: 11px; padding: 3px 10px; }
