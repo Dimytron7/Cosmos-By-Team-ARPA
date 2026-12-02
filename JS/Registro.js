@@ -14,8 +14,8 @@ const registryFiles = [
     "experimentos/Construye-un-atomo.html",
     "experimentos/Estados-de-la-materia.html",
     "experimentos/Seleccion-natural.html",
-    "experimentos/Canales-de-membrana.html",
-    "experimentos/Placas-tectonicas.html",
+    "experimentos/Difusion.html",
+    "experimentos/Laboratorio-de-fuerza-gravitacional.html",
     "experimentos/Efecto-invernadero.html",
     "experimentos/Explorador-de-igualdad.html",
     "experimentos/Regresion-por-minimos-cuadrados.html"
