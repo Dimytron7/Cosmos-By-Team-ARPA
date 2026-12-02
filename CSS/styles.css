@@ -1037,7 +1037,7 @@ html[data-modo="oscuro"] .pp-anillo .valor { filter: drop-shadow(0 0 3px var(--a
 .av.ver { transform: none; opacity: 1; pointer-events: auto; }
 .av small { display: block; font-size: 11px; opacity: .7; }
 .av b { display: block; font-size: 14px; }
-.av a { font-size: 12px; font-weight: 600; color: var(--accent-brown); }
+.av a { font-size: 12px; font-weight: 600; color: var(--accent-brown) !important; text-decoration: none; }
 
 /* Cuenta */
 .ct-cab { display: flex; align-items: center; gap: 16px; padding: 18px 20px; margin-bottom: 14px; border-radius: 24px; background: var(--card-light); border: 1px solid var(--border-light); box-shadow: 0 6px 20px rgba(0,0,0,.08); }
@@ -1084,3 +1084,14 @@ html[data-modo="oscuro"] .pp-anillo .valor { filter: drop-shadow(0 0 3px var(--a
 .mc-panel svg { width: 18px; height: 18px; flex-shrink: 0; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; opacity: .85; }
 .mc-panel hr { border: none; border-top: 1px solid var(--border-light); margin: 4px 6px; }
 .mc-panel button { color: #c0392b; }
+
+button.salas-selector { font: inherit; cursor: pointer; }
+
+/* Privacidad */
+.pv { max-width: 760px; margin: 0 auto; }
+.pv h1 { font-size: 30px; margin-bottom: 4px; }
+.pv-fecha { font-size: 13px; opacity: .65; margin-bottom: 16px; }
+.pv section { margin-top: 14px; padding: 18px 20px; border-radius: 20px; background: var(--card-light); border: 1px solid var(--border-light); }
+.pv h2 { font-size: 18px; margin-bottom: 8px; }
+.pv p + p { margin-top: 8px; }
+.pv a { color: var(--accent-brown); font-weight: 600; }

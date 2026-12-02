@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta name="color-scheme" content="light dark">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>COSMOS - Construye un átomo</title>
+
+    <meta name="experiment-id" content="construye-atomo">
+    <meta name="experiment-title" content="Construye un átomo">
+    <meta name="experiment-area" content="Química">
+    <meta name="experiment-class-bg" content="bg-quimica">
+    <meta name="experiment-image" content="https://phet.colorado.edu/sims/html/build-an-atom/latest/build-an-atom-600.png">
+    <meta name="experiment-hero-img" content="https://phet.colorado.edu/sims/html/build-an-atom/latest/build-an-atom-600.png">
+    <meta name="experiment-description" content="Arma átomos con protones, neutrones y electrones y descubre qué elemento obtienes.">
+    <meta name="experiment-link" content="experimentos/Construye-un-atomo.html">
+    <meta name="experiment-wiki" content="https://es.wikipedia.org/wiki/Átomo">
+
+    <link rel="stylesheet" href="../CSS/styles.css">
+    <link rel="stylesheet" href="../CSS/style2.css">
+    <script src="../JS/Tema.js"></script>
+    <script src="../JS/Cosmos.js"></script>
+    <script type="module" src="../JS/Progreso.js?v=59"></script>
+    <meta name="description" content="Arma átomos con protones, neutrones y electrones y descubre qué elemento obtienes.">
+    <link rel="icon" type="image/svg+xml" href="../img/favicon.svg">
+    <link rel="apple-touch-icon" href="../img/apple-touch-icon.png">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="COSMOS">
+    <meta property="og:title" content="COSMOS - Construye un átomo">
+    <meta property="og:description" content="Arma átomos con protones, neutrones y electrones y descubre qué elemento obtienes.">
+    <meta property="og:image" content="https://dimytron7.github.io/Cosmos-By-Team-ARPA/img/og-image.png">
+    <meta property="og:url" content="https://dimytron7.github.io/Cosmos-By-Team-ARPA/experimentos/Construye-un-atomo.html">
+    <meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+
+    <header class="navbar">
+        <a href="../Cosmos.html" class="logo logo-enlace">COSMOS</a>
+        <nav class="nav-links">
+            <a href="../Cosmos.html">Inicio</a>
+            <a href="../Acerca-De.html">Acerca de</a>
+            <a href="../Catalogo.html">Catálogo</a>
+            <a href="../Contacto.html">Contacto</a>
+        </nav>
+        <form class="search-box" onsubmit="irABuscarIndex(event)">
+            <span class="search-icon" aria-hidden="true"><svg class="ico-svg" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"></circle><line x1="20" y1="20" x2="16.2" y2="16.2"></line></svg></span>
+            <input type="search" id="inputBuscarSistema" placeholder="Buscar simulaciones..." required>
+        </form>
+    </header>
+
+    <main class="experiment-view">
+        <div class="experiment-header">
+            <span class="badge-cat bg-quimica">Química</span>
+            <h1>Construye un átomo</h1>
+            <p>Arma átomos con protones, neutrones y electrones y descubre qué elemento obtienes.</p>
+        </div>
+
+        <div class="simulation-frame-container">
+            <div class="responsive-iframe-wrapper">
+                <div class="loader-sim"><svg class="pl" viewBox="0 0 240 240" role="status" aria-label="Cargando"><circle class="pl__ring pl__ring--a" r="105" cx="120" cy="120"/><circle class="pl__ring pl__ring--b" r="35" cx="120" cy="120"/><circle class="pl__ring pl__ring--c" r="70" cx="85" cy="120"/><circle class="pl__ring pl__ring--d" r="70" cx="155" cy="120"/></svg></div>
+                <iframe
+                    src="https://phet.colorado.edu/sims/html/build-an-atom/latest/build-an-atom_all.html?locale=es"
+                    allowfullscreen>
+                </iframe>
+            </div>
+            <div class="sim-acciones"><div id="megusta"></div></div>
+            <p class="credito-sim">Simulación por <a href="https://phet.colorado.edu" target="_blank" rel="noopener">PhET Interactive Simulations, University of Colorado Boulder</a>, licenciada bajo <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a> (https://phet.colorado.edu).</p>
+        </div>
+        <section class="learn-box">
+            <h2>Qué aprenderás</h2>
+            <ul>
+                <li>De qué partículas se forma un átomo.</li>
+                <li>Cómo el número de protones define el elemento.</li>
+                <li>Qué es un isótopo y cuándo un átomo es un ion.</li>
+            </ul>
+            <h3>Prueba esto</h3>
+            <p>Añade un neutrón a un átomo de carbono y observa en qué se convierte.</p>
+        </section>
+    </main>
+
+    <footer class="footer-olas">
+        <svg class="olas" viewBox="0 0 1200 300" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M0,300 C260,190 720,110 1200,0 L1200,300 Z" fill="var(--c1)" opacity=".55"/>
+            <path d="M140,300 C480,215 850,150 1200,45 L1200,300 Z" fill="var(--c2)" opacity=".7"/>
+            <path d="M380,300 C680,250 980,195 1200,105 L1200,300 Z" fill="var(--c3)" opacity=".85"/>
+            <path d="M640,300 C860,282 1050,245 1200,175 L1200,300 Z" fill="var(--c4)"/>
+        </svg>
+        <div class="contenido">
+            <div class="marca">
+                <h2>COSMOS</h2>
+                <small>Minimuseo escolar interactivo</small>
+                <hr>
+                <p class="lema">Explora lo invisible. Aprende experimentando.</p>
+                <p>Únete a la nueva era del aprendizaje científico interactivo en nuestro minimuseo escolar.</p>
+            </div>
+            <div class="columna">
+                <h4>Explorar</h4>
+                <a href="../Cosmos.html">Inicio</a>
+                <a href="../Catalogo.html">Catálogo</a>
+                <a href="../Acerca-De.html">Acerca de</a>
+                <a href="../Contacto.html">Contacto</a>
+            </div>
+            <div class="columna">
+                <h4>Salas</h4>
+                <a href="../Catalogo.html?area=F%C3%ADsica">Física</a>
+                <a href="../Catalogo.html?area=Matem%C3%A1ticas%20y%20Estad%C3%ADstica">Matemáticas y Estadística</a>
+                <a href="../Catalogo.html?area=Qu%C3%ADmica">Química</a>
+                <a href="../Catalogo.html?area=Tierra%20y%20Espacio">Tierra y Espacio</a>
+                <a href="../Catalogo.html?area=Biolog%C3%ADa">Biología</a>
+            </div>
+            <div class="columna">
+                <h4>El proyecto</h4>
+                <span>Creado por Dimytron7</span>
+                <span>Para TEINCO, Colombia</span>
+                <span>Hecho con HTML, CSS y JavaScript</span>
+                <a href="https://phet.colorado.edu" target="_blank" rel="noopener">Simulaciones por PhET</a>
+                <a href="https://phet.colorado.edu/en/licensing/html" target="_blank" rel="noopener">Licencias y créditos</a>
+                <a href="../Privacidad.html">Privacidad</a>
+            </div>
+        </div>
+        <div class="pie-inferior">
+        <img class="logo-arpa" src="../img/logo-arpa.svg" alt="ARPA Smart by Nature">
+        <div class="base">
+            <strong>COSMOS</strong>
+            <div class="contador">
+                <span class="contador-t">Visitas en este navegador</span>
+                <div class="contador-fila">
+                    <span class="contador-num" id="globalPageViews">0</span>
+                    <a href="../Acerca-De.html" class="contador-mas" title="Ver Estadísticas y Acerca de">+</a>
+                </div>
+            </div>
+            <span>© 2026 COSMOS. Ciencia para todos.</span>
+        </div>
+        </div>
+    </footer>
+
+    <script>
+        function irABuscarIndex(evento) {
+            evento.preventDefault();
+            const termino = document.getElementById('inputBuscarSistema').value.trim();
+            if (termino) {
+                window.location.href = `../Cosmos.html?busqueda=${encodeURIComponent(termino)}`;
+            }
+        }
+</script>
+</body>
+</html>
+<!-- Hecho por Dimytron7 con ayuda de Claude y Gemini. Derechos reservados Team ARPA y asociados. -->

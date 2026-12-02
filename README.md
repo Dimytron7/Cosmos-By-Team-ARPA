@@ -26,6 +26,7 @@ Acerca-De.html        Misión y visión, selector de temas, cómo usarlo y métr
 Contacto.html         Formulario de contacto
 Login.html            Entrar o crear cuenta (Firebase), con escena de fases del día
 Cuenta.html           Cuenta: progreso, logros, favoritos y ajustes
+Privacidad.html       Qué datos usa el sitio y para qué
 experimentos/         Una página por simulación (10)
 CSS/styles.css        Estilos de todo el sitio y de los 5 temas
 CSS/style2.css        Estilos propios de las páginas de simulación

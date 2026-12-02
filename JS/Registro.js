@@ -8,6 +8,16 @@ const registryFiles = [
     "experimentos/Balanceo-de-ecuaciones.html",
     "experimentos/Escala-de-ph.html",
     "experimentos/Neurona.html",
-    "experimentos/Expresion-genica.html"
+    "experimentos/Expresion-genica.html",
+    "experimentos/Kit-de-circuitos-cc.html",
+    "experimentos/Fuerzas-y-movimiento.html",
+    "experimentos/Construye-un-atomo.html",
+    "experimentos/Estados-de-la-materia.html",
+    "experimentos/Seleccion-natural.html",
+    "experimentos/Canales-de-membrana.html",
+    "experimentos/Placas-tectonicas.html",
+    "experimentos/Efecto-invernadero.html",
+    "experimentos/Explorador-de-igualdad.html",
+    "experimentos/Regresion-por-minimos-cuadrados.html"
 ];
 // Hecho por Dimytron7 con ayuda de Claude y Gemini. Derechos reservados Team ARPA y asociados.

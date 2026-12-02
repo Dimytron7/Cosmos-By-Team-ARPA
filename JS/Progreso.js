@@ -271,3 +271,15 @@ onAuthStateChanged(auth, async (u) => {
     if (m) { pintarPagina(u, m); pintarFranja(u, m); }
     avisarLogros(m || datosLocales());
 });
+
+// ----- Sorpréndeme: abre una simulación que aún no has explorado -----
+const sorprende = document.getElementById('btnSorprende');
+if (sorprende) {
+    sorprende.onclick = async () => {
+        const sims = await cargarSims();
+        const vistas = datosLocales().vistas;
+        const nuevas = sims.filter((s) => !vistas[s.id]);
+        const lista = nuevas.length ? nuevas : sims;
+        if (lista.length) location.href = lista[Math.floor(Math.random() * lista.length)].f;
+    };
+}
