@@ -69,7 +69,7 @@ async function leerSims() {
     const lista = await Promise.all(archivos.map((f) => fetch(raiz + f).then((r) => r.text()).then((t) => {
         const d = new DOMParser().parseFromString(t, 'text/html');
         const g = (n) => { const e = d.querySelector('meta[name="' + n + '"]'); return e ? e.content : ''; };
-        return { id: g('experiment-id'), area: g('experiment-area'), t: g('experiment-title'), bg: g('experiment-class-bg'), f: raiz + f };
+        return { id: g('experiment-id'), area: g('experiment-area'), t: g('experiment-title'), bg: g('experiment-class-bg'), img: g('experiment-image'), f: raiz + f };
     }).catch(() => null)));
     return lista.filter((s) => s && s.id);
 }
@@ -301,7 +301,7 @@ async function relacionadas() {
     const sec = document.createElement('section');
     sec.className = 'rel';
     sec.innerHTML = '<h2>Más para explorar</h2><div class="rel-lista">' + tres.map((s) =>
-        '<a class="rel-i" href="' + s.f + '"><span class="badge-cat ' + s.bg + '">' + s.area + '</span><b>' + s.t + '</b></a>').join('') + '</div>';
+        '<a class="rel-i" href="' + s.f + '"><img src="' + s.img + '" alt="" loading="lazy"><span class="rel-t"><span class="badge-cat ' + s.bg + '">' + s.area + '</span><b>' + s.t + '</b></span></a>').join('') + '</div>';
     caja.insertAdjacentElement('afterend', sec);
 }
 relacionadas();
