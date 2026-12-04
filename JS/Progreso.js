@@ -27,14 +27,16 @@ function registrarLocal() {
 
 function datosLocales() {
     const p = leer(LS, {});
-    return { vistas: p.vistas || {}, dias: p.dias || [], likes: leer(LS_LIKES, []) };
+    return { vistas: p.vistas || {}, dias: p.dias || [], likes: leer(LS_LIKES, []), historial: leer('cosmos_historial', []) };
 }
 
 function unir(a, b) {
     const vistas = Object.assign({}, b.vistas || {});
     Object.keys(a.vistas).forEach((k) => { if (!vistas[k] || a.vistas[k] < vistas[k]) vistas[k] = a.vistas[k]; });
     const union = (x, y) => Array.from(new Set((x || []).concat(y || []))).sort();
-    return { vistas, dias: union(a.dias, b.dias), likes: union(a.likes, b.likes) };
+    const nombres = new Set();
+    const historial = (a.historial || []).concat(b.historial || []).filter((h) => h && h.nombre && !nombres.has(h.nombre) && nombres.add(h.nombre)).slice(0, 5);
+    return { vistas, dias: union(a.dias, b.dias), likes: union(a.likes, b.likes), historial };
 }
 
 // Une lo de este navegador con lo guardado en la cuenta y deja ambos iguales
@@ -49,8 +51,9 @@ async function sincronizar(u) {
     const m = unir(datosLocales(), remoto);
     escribir(LS, { vistas: m.vistas, dias: m.dias });
     escribir(LS_LIKES, m.likes);
-    const igual = JSON.stringify([remoto.vistas || {}, remoto.dias || [], remoto.likes || []]) === JSON.stringify([m.vistas, m.dias, m.likes]);
-    if (!igual) { try { await fs.setDoc(ref, { vistas: m.vistas, dias: m.dias, likes: m.likes, actualizado: Date.now() }); } catch (e) {} }
+    escribir('cosmos_historial', m.historial);
+    const igual = JSON.stringify([remoto.vistas || {}, remoto.dias || [], remoto.likes || [], remoto.historial || []]) === JSON.stringify([m.vistas, m.dias, m.likes, m.historial]);
+    if (!igual) { try { await fs.setDoc(ref, { vistas: m.vistas, dias: m.dias, likes: m.likes, historial: m.historial, actualizado: Date.now() }); } catch (e) {} }
     return m;
 }
 
@@ -186,7 +189,7 @@ if (document.querySelector('.ct-tabs')) {
         try { localStorage.removeItem('cosmos_logros_vistos'); } catch (e) {}
         try {
             const fs = await import(FS);
-            await fs.setDoc(fs.doc(fs.getFirestore(app), 'usuarios', u.uid), { vistas: {}, dias: [], likes, actualizado: Date.now() });
+            await fs.setDoc(fs.doc(fs.getFirestore(app), 'usuarios', u.uid), { vistas: {}, dias: [], likes, historial: leer('cosmos_historial', []), actualizado: Date.now() });
         } catch (e) { return msg('No se pudo reiniciar en tu cuenta. Inténtalo de nuevo.'); }
         pintarPagina(u, datosLocales());
         msg('Progreso reiniciado.');

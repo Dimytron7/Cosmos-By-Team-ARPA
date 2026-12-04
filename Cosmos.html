@@ -89,7 +89,7 @@
         </section>
 
         <section class="interactions-section">
-            <h2>Últimas Interacciones</h2>
+            <h2>Simulaciones recientes</h2>
             <table class="interactions-table">
                 <thead>
                     <tr>
@@ -99,7 +99,7 @@
                 </thead>
                 <tbody id="interactionsTableBody">
                     <tr>
-                        <td class="fila-vacia" colspan="2">Aún no hay interacciones recientes. ¡Explora una simulación!</td>
+                        <td class="fila-vacia" colspan="2">Aún no hay simulaciones recientes. ¡Explora una simulación!</td>
                     </tr>
                 </tbody>
             </table>
@@ -163,7 +163,7 @@
 
     <script src="JS/Cosmos.js?v=60"></script>
     <script type="module" src="JS/Auth.js?v=59"></script>
-    <script type="module" src="JS/Progreso.js?v=61"></script>
+    <script type="module" src="JS/Progreso.js?v=62"></script>
     <script src="JS/Registro.js?v=60"></script>
     <script>
         let experimentosDB = [];
@@ -356,7 +356,7 @@
 
             const tbody = document.getElementById('interactionsTableBody');
             if (historial.length === 0) {
-                tbody.innerHTML = `<tr><td class="fila-vacia" colspan="2">Aún no hay interacciones recientes. ¡Explora una simulación!</td></tr>`;
+                tbody.innerHTML = `<tr><td class="fila-vacia" colspan="2">Aún no hay simulaciones recientes. ¡Explora una simulación!</td></tr>`;
                 return;
             }
 
